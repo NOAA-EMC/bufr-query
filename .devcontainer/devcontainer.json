@@ -1,0 +1,23 @@
+{
+  "name": "bufr-query",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "developer",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "fortran-lang.linter-gfortran",
+        "ms-python.python"
+      ],
+      "settings": {
+        "cmake.buildDirectory": "${env:BUILD_DIR}",
+        "cmake.configureOnOpen": false,
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+  "postCreateCommand": "git config --global --add safe.directory \"$PWD\" && cmake -S . -B \"$BUILD_DIR\" -DBUILD_PYTHON_BINDINGS=ON && cmake --build \"$BUILD_DIR\" --parallel 4"
+}
